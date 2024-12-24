@@ -1,9 +1,11 @@
+import Image from 'next/image';
+
 const Hero = () => {
     return (
         <div className="flex flex-col md:flex-row items-center min-h-dvh mx-auto md:text-left max-w-screen-xl ml-auto mt-12 md:-mt-20 ">
             <div className=" flex flex-col w-4/4 md:w-3/4  md:items-start">
                 <div className="text-6xl">
-                    Hey, I'm <span className="text-[#ECE03A]">Muneeb</span>
+                    Hey, I&apos;m <span className="text-[#ECE03A]">Muneeb</span>
                 </div>
                 <div className="text-2xl mt-4">
                     A Karachi-based Software Engineer specializing in AI-powered
@@ -15,7 +17,7 @@ const Hero = () => {
                 </div>
             </div>
             <div className=" md:mt-0 md:w-1/2 flex justify-center">
-                <img className="h-full max-w-xs md:max-w-sm" src="/muneeb-modified.png" alt="Muneeb" />
+                <Image className="h-full max-w-xs md:max-w-sm" src="/muneeb-modified.png" alt="Muneeb" width={300} height={300} />
             </div>
         </div>
     );
