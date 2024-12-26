@@ -25,37 +25,39 @@ const Header = () => {
         >
           ☰
         </button>
-        {isOpen && (
-          <div className="absolute right-0 top-full z-50 mt-2 bg-white shadow-lg rounded flex flex-col">
-            <a href="#work" className="px-4 py-2 hover:bg-gray-200">
-              Work
-            </a>
-            <a href="#about" className="px-4 py-2 hover:bg-gray-200">
-              About
-            </a>
-            <button
-              onClick={downloadResume}
-              className="px-4 py-2 text-left hover:bg-gray-200"
-            >
-              Resume
-            </button>
-          </div>
-        )}
-      </div>
-      <div className="hidden md:flex md:flex-row items-center">
-        <a href="#work" className="mr-5">
+        <div
+          className={`absolute right-0 top-full z-50 mt-2 bg-white shadow-lg rounded flex flex-col transition-all duration-300 ease-in-out ${
+            isOpen ? "opacity-100 max-h-screen" : "opacity-0 max-h-0 overflow-hidden"
+          }`}
+        >
+          <a href="#work" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
+            Work
+          </a>
+          <a href="#about" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
+            About
+          </a>
+          <button
+            onClick={downloadResume}
+            className="px-4 py-2 text-left hover:text-[#ECE03A] transition-colors duration-300"
+          >
+            Resume
+          </button>
+        </div>
+            </div>
+            <div className="hidden md:flex md:flex-row items-center">
+        <a href="#work" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
           Work
         </a>
-        <a href="#about" className="mr-5">
+        <a href="#about" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
           About
         </a>
         <button
           onClick={downloadResume}
-          className="mr-5 border-none rounded cursor-pointer"
+          className="mr-5 border-none rounded cursor-pointer hover:text-[#ECE03A] transition-colors duration-300"
         >
           Resume
         </button>
-      </div>
+            </div>
     </header>
   );
 };

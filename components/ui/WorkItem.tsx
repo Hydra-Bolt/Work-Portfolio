@@ -13,7 +13,7 @@ const WorkItem: React.FC<WorkItemProps> = ({ title, description, image, project_
         <div className='flex flex-col pl-0 md:pl-20 mt-5 md:mt-0'>
             <div className='text-3xl md:text-5xl'>{title}<span className="text-[#ECE03A]">.</span>  </div>
             <p className='text-xl md:text-2xl mt-2'>{description}</p>
-            <a className='mt-5 text-blue-500 hover:underline' href={project_link} target="_blank" rel="noopener noreferrer">See Project</a>
+            <a className='mt-5 text-black hover:text-[#ECE03A] hover:underline transition duration-300 ease-in-out' href={project_link} target="_blank" rel="noopener noreferrer">See Project →</a>
         </div>
     </div>
 );
