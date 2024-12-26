@@ -5,11 +5,14 @@ import Works from "@/components/Works";
 
 export default function Home() {
   return (
-    <div >
-      <Header/>
-      <Hero/>
-      <Works/>
-      <Footer/>
+    <div>
+      {" "}
+      <div className="p-5 md:pl-20 md:pr-20">
+        <Header />
+        <Hero />
+        <Works />
+      </div>
+      <Footer />
     </div>
   );
 }
