@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import TransitionLink from "./ui/TransitionLink";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,7 +18,10 @@ const Header = () => {
 
   return (
     <header className="flex justify-between mt-2 mb-5 md:mt-10 relative">
-      <div className="text-3xl">Muneeb Ahmed</div>
+
+      <TransitionLink href="/" className="text-3xl" transitionColor="#ECE03A">
+      Muneeb Ahmed
+      </TransitionLink>
       <div className="md:hidden relative">
         <button
           onClick={toggleMenu}
@@ -33,9 +37,9 @@ const Header = () => {
           <a href="#work" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
             Work
           </a>
-          <a href="#about" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
+          <TransitionLink href="/about" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300" >
             About
-          </a>
+          </TransitionLink>
           <button
             onClick={downloadResume}
             className="px-4 py-2 text-left hover:text-[#ECE03A] transition-colors duration-300"
@@ -43,21 +47,21 @@ const Header = () => {
             Resume
           </button>
         </div>
-            </div>
-            <div className="hidden md:flex md:flex-row items-center">
+      </div>
+      <div className="hidden md:flex md:flex-row items-center">
         <a href="#work" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
           Work
         </a>
-        <a href="#about" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
+        <TransitionLink href="/about" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
           About
-        </a>
+        </TransitionLink>
         <button
           onClick={downloadResume}
           className="mr-5 border-none rounded cursor-pointer hover:text-[#ECE03A] transition-colors duration-300"
         >
           Resume
         </button>
-            </div>
+      </div>
     </header>
   );
 };
