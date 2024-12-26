@@ -10,7 +10,7 @@ const Description = () => {
                         About Me<span className="text-[#50C444]">.</span>
                     </div>
                     <div className="text-2xl mt-4">
-                        Hi, I&apos;m Muneeb Ahmed, a passionate and forward-thinking Software Engineer specializing in AI-driven solutions, intelligent automation tools, and scalable systems. I&apos;m currently pursuing a degree in Computer Communication Networks at NED University of Engineering and Technology in Karachi, Pakistan.
+                        Hi, I&apos;m Muneeb Ahmed, a passionate and forward-thinking Software Engineer specializing in AI-driven solutions, intelligent automation tools, and scalable systems. I&apos;m currently pursuing a degree in Computer Information & Systems Engineering Networks at NED University of Engineering and Technology in Karachi, Pakistan.
                     </div>
                     <div className="text-2xl mt-4">
                         With expertise in the MERN stack, Next.js, and advanced AI frameworks, I excel in designing SaaS applications, deploying generative AI solutions, and fine-tuning models for real-world applications. My work focuses on leveraging machine learning, natural language processing, and data-driven insights to deliver innovative, efficient, and impactful solutions tailored to meet diverse user needs.
