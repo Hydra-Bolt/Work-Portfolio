@@ -28,7 +28,7 @@ const WorkItem: React.FC<WorkItemProps> = ({
       </div>
       <p className="text-xl md:text-2xl mt-2">{description}</p>
       <a
-        className="mt-5 text-black hover:text-[#ECE03A] hover:underline transition duration-300 ease-in-out"
+        className="mt-5 text-[#ECE03A] hover:underline transition-all duration-300 ease-in underline-offset-8 hover:underline-offset-1"
         href={project_link}
         target="_blank"
         rel="noopener noreferrer"

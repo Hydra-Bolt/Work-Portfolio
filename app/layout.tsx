@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
 import "./globals.css";
 import { Analytics } from '@vercel/analytics/next';
+import CustomCursor from "@/components/CustomCursor";
 const newsreader = Newsreader({
   subsets: ["latin"],
 });
@@ -22,6 +23,7 @@ export default function RootLayout({
       <body
         className={`${newsreader.className} antialiased`}
       >
+        <CustomCursor />
         {children}
         <Analytics />
       </body>
