@@ -21,7 +21,7 @@ const Testimonials = () => {
       ]}>
         <CarouselContent>
         {TESTIMONIALS.map((testimonial, index) => (
-            <CarouselItem className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+            <CarouselItem key={index} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
             <TestimonialCard
             key={index}
             review={testimonial.review}

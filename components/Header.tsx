@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import TransitionLink from "./ui/TransitionLink";
+import Link from "next/link";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,9 +34,9 @@ const Header = () => {
             isOpen ? "opacity-100 max-h-screen" : "opacity-0 max-h-0 overflow-hidden"
           }`}
         >
-          <a href="/#works" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
+          <Link href="/#works" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
             Work
-          </a>
+          </Link>
           <TransitionLink href="/about" className="px-4 py-2 hover:text-[#ECE03A] transition-colors duration-300">
             About
           </TransitionLink>
@@ -48,9 +49,9 @@ const Header = () => {
         </div>
       </div>
       <div className="hidden md:flex md:flex-row items-center">
-        <a href="/#works" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
+        <Link href="/#works" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
           Work
-        </a>
+        </Link>
         <TransitionLink href="/about" className="mr-5 hover:text-[#ECE03A] transition-colors duration-300">
           About
         </TransitionLink>
