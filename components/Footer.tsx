@@ -39,7 +39,7 @@ const Card = ({ href, src, alt, text }: CardProps) => (
     rel="noopener noreferrer"
     className="relative w-[350px] h-[250px] flex items-center justify-center"
   >
-    <div className="absolute inset-0 bg-[#1E232D] rounded-lg text-2xl text-center flex flex-col items-center justify-center z-10 transform transition-transform duration-100 hover:translate-x-0 hover:translate-y-0 -translate-x-2 -translate-y-2">
+    <div className="absolute inset-0 bg-[#202020] rounded-lg text-2xl text-center flex flex-col items-center justify-center z-10 transform transition-transform duration-100 hover:translate-x-0 hover:translate-y-0 -translate-x-2 -translate-y-2">
       <Image src={src} alt={alt} width={28} height={28} />
       <div className="mt-3">{text}</div>
     </div>
@@ -49,8 +49,8 @@ const Card = ({ href, src, alt, text }: CardProps) => (
 
 const Footer = () => {
   return (
-    <footer className="bg-[#181C24] text-white text-start flex flex-col">
-      <div className="bg-[#181C24] text-white flex flex-col md:flex-row justify-between px-20 pt-20 space-y-8 md:space-y-0">
+    <footer className="bg-[#1c1c1c] text-white text-start flex flex-col">
+      <div className="bg-[#1c1c1c] text-white flex flex-col md:flex-row justify-between px-20 pt-20 space-y-8 md:space-y-0">
       <div className="flex flex-col text-center md:text-start justify-center items-center md:items-start">
         <div className="text-5xl">Get in Touch</div>
         <div className="text-2xl">Stay Connected and Explore My Work</div>
@@ -86,7 +86,7 @@ const Footer = () => {
       </div>
       <div className="hidden md:flex space-x-4">
         <Card
-          href="https://github.com/Hydra-Bolt/https://github.com/Hydra-Bolt/Work-Portfolio"
+          href="https://github.com/Hydra-Bolt/Work-Portfolio"
           src="/github.svg"
           alt="GitHub"
           text="Hydra-bolt"

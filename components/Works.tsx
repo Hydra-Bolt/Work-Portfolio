@@ -4,8 +4,8 @@ import WORKS from "../data/works";
 
 const Works = () => {
   return (
-    <div className="mt-20">
-      <div className="text-5xl">My Professional Works</div>
+    <div id="works" className="mt-20">
+      <div  className="text-5xl">My Professional Works</div>
 
       <div className="flex flex-col items-center md:items-start mt-10">
         {WORKS.map((work) => (
