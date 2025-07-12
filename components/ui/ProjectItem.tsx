@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { Card } from './Card';
+import { Typography } from './Typography';
 
 interface ProjectItem {
     id: number;
@@ -6,27 +8,69 @@ interface ProjectItem {
     description: string;
     image: string;
     categories: string[];
+    link?: string;
 }
 
-const ProjectCard = ({ project }: { project: ProjectItem }) => {
-    const categories = project.categories.map(cat => cat.trim().toUpperCase()).join(' | ');
+interface ProjectCardProps {
+    project: ProjectItem;
+}
+
+/**
+ * ProjectCard component displays individual project information
+ * with consistent theming and responsive design
+ */
+const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+    const categories = project.categories
+        .map(cat => cat.trim().toUpperCase())
+        .join(' | ');
+
+    const CardWrapper = ({ children }: { children: React.ReactNode }) => {
+        if (project.link) {
+            return (
+                <a 
+                    href={project.link} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="block group"
+                    aria-label={`View ${project.name} project`}
+                >
+                    {children}
+                </a>
+            );
+        }
+        return <>{children}</>;
+    };
+
     return (
-        <div className="p-5 border rounded shadow transition-transform duration-300 hover:scale-105">
-            <div className="relative w-full h-64 mb-2">
-                <Image 
-                    src={project.image} 
-                    alt={project.name} 
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded"
-                />
-            </div>
-            <span className="text-sm text-gray-500">{categories}</span>
-            <h2 className="text-2xl mb-2">
-                {project.name}
-            </h2>
-            <p>{project.description}</p>
-        </div>
+        <CardWrapper>
+            <Card 
+                variant="elevated" 
+                hover="lift"
+                className="border border-border shadow-lg hover:shadow-xl cursor-pointer group-hover:border-primary/50 transition-all duration-300"
+            >
+                <div className="relative w-full h-64 mb-4 overflow-hidden rounded-md">
+                    <Image 
+                        src={project.image} 
+                        alt={project.name} 
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                </div>
+                
+                <Typography variant="small" color="secondary" className="mb-2 font-medium">
+                    {categories}
+                </Typography>
+                
+                <Typography variant="h5" className="mb-3 group-hover:text-primary transition-colors duration-300">
+                    {project.name}
+                </Typography>
+                
+                <Typography variant="caption" color="secondary" className="line-clamp-3">
+                    {project.description}
+                </Typography>
+            </Card>
+        </CardWrapper>
     );
 };
 

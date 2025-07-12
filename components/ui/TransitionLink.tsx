@@ -1,34 +1,61 @@
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
+import { THEME_COLORS } from "@/lib/theme-constants";
 
 interface TransitionLinkProps {
     href: string;
     children: React.ReactNode;
     className?: string;
-    transitionColor?: string; // New prop for transitioning color
+    transitionColor?: string;
+    transitionDuration?: number;
 }
 
-const TransitionLink: React.FC<TransitionLinkProps> = ({ href, children, className, transitionColor = "#50C444" }) => {
+/**
+ * TransitionLink component provides smooth page transitions
+ * with customizable color and duration
+ */
+const TransitionLink: React.FC<TransitionLinkProps> = ({ 
+    href, 
+    children, 
+    className, 
+    transitionColor = THEME_COLORS.primary,
+    transitionDuration = 1000
+}) => {
     const [isTransitioning, setIsTransitioning] = useState(false);
     const [isExiting, setIsExiting] = useState(false);
 
-    const handleClick = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+    const handleClick = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
         e.preventDefault();
         setIsTransitioning(true);
+        
         setTimeout(() => {
             setIsExiting(true);
             setTimeout(() => {
                 window.location.href = href;
-            }, 1000); // Adjust the timeout to match the transition duration
-        }, 1000); // Adjust the timeout to match the transition duration
-    };
+            }, transitionDuration);
+        }, transitionDuration);
+    }, [href, transitionDuration]);
 
     return (
         <>
-            <a href={href} onClick={handleClick} className={className}>
+            <a 
+                href={href} 
+                onClick={handleClick} 
+                className={className}
+                aria-label={`Navigate to ${href}`}
+            >
                 {children}
             </a>
             {isTransitioning && (
-                <div className={`fixed inset-0 transition-opacity duration-1000 ${isExiting ? 'transition-slide-out' : 'transition-slide-in'}`} style={{ backgroundColor: transitionColor }}></div>
+                <div 
+                    className={`fixed inset-0 z-50 transition-all duration-1000 ease-in-out ${
+                        isExiting ? 'transition-slide-out' : 'transition-slide-in'
+                    }`} 
+                    style={{ 
+                        backgroundColor: transitionColor,
+                        transitionDuration: `${transitionDuration}ms`
+                    }}
+                    aria-hidden="true"
+                />
             )}
         </>
     );

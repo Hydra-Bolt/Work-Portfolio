@@ -1,10 +1,13 @@
 import Image from "next/image";
+import { Typography } from "./Typography";
+import { cn } from "@/lib/utils";
 
 interface WorkItemProps {
   title: string;
   description: string;
   image: string;
   project_link: string;
+  reversed?: boolean;
 }
 
 const WorkItem: React.FC<WorkItemProps> = ({
@@ -12,23 +15,38 @@ const WorkItem: React.FC<WorkItemProps> = ({
   description,
   image,
   project_link,
+  reversed = false,
 }) => (
-  <div className="flex flex-col md:flex-row items-center p-5 rounded-xl md:ml-20 md:mr-20">
-    <Image
-      className="rounded-xl h-64 w-full md:w-96 object-cover"
-      src={image}
-      alt={title}
-      width={1280}
-      height={720}
-    />
-    <div className="flex flex-col pl-0 md:pl-20 mt-5 md:mt-0">
-      <div className="text-3xl md:text-5xl">
+  <div className={cn(
+    "flex flex-col items-center p-5 rounded-xl md:mx-20",
+    reversed ? "md:flex-row-reverse" : "md:flex-row"
+  )}>
+    <div className="relative">
+      <Image
+        className="rounded-xl h-64 w-full md:w-96 object-cover"
+        src={image}
+        alt={title}
+        width={1280}
+        height={720}
+        sizes="(max-width: 768px) 100vw, 384px"
+      />
+    </div>
+    
+    <div className={cn(
+      "flex flex-col mt-5 md:mt-0",
+      reversed ? "md:pr-20" : "md:pl-20"
+    )}>
+      <Typography variant="h2" className="mb-4">
         {title}
-        <span className="text-[#ECE03A]">.</span>{" "}
-      </div>
-      <p className="text-xl md:text-2xl mt-2">{description}</p>
+        <span className="text-primary">.</span>
+      </Typography>
+      
+      <Typography variant="body" color="secondary" className="mb-6">
+        {description}
+      </Typography>
+      
       <a
-        className="mt-5 text-[#ECE03A] hover:underline transition-all duration-300 ease-in underline-offset-8 hover:underline-offset-1"
+        className="text-primary hover:underline transition-all duration-300 ease-in underline-offset-8 hover:underline-offset-1 font-medium"
         href={project_link}
         target="_blank"
         rel="noopener noreferrer"
