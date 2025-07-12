@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
 type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -41,12 +41,12 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
   };
 
   // Calculate effective theme based on mode
-  const calculateEffectiveTheme = (themeMode: ThemeMode): 'light' | 'dark' => {
+  const calculateEffectiveTheme = useCallback((themeMode: ThemeMode): 'light' | 'dark' => {
     if (themeMode === 'system') {
       return getSystemTheme();
     }
     return themeMode;
-  };
+  }, []);
 
   useEffect(() => {
     setMounted(true);
@@ -57,7 +57,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     
     setMode(initialTheme);
     setEffectiveTheme(calculateEffectiveTheme(initialTheme));
-  }, []);
+  }, [calculateEffectiveTheme]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -71,7 +71,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
     root.classList.add(newEffectiveTheme);
     
     localStorage.setItem('theme', mode);
-  }, [mode, mounted]);
+  }, [mode, mounted, calculateEffectiveTheme]);
 
   useEffect(() => {
     if (!mounted || mode !== 'system') return;

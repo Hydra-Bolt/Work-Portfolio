@@ -129,8 +129,8 @@ const Contact = () => {
           </Typography>
           <Card variant="elevated" className="p-8 bg-gradient-to-br from-green-50 to-green-100 border border-green-200">
             <Typography variant="body" color="secondary" className="mb-6 leading-relaxed">
-              Thank you for reaching out! Your message has been received and I'll get back to you 
-              as soon as possible, typically within 24 hours. I'm excited to learn more about your project!
+              Thank you for reaching out! Your message has been received and I&apos;ll get back to you 
+              as soon as possible, typically within 24 hours. I&apos;m excited to learn more about your project!
             </Typography>
             <Button 
               onClick={() => setIsSubmitted(false)}
@@ -153,7 +153,7 @@ const Contact = () => {
           </Typography>
           <Typography variant="body" color="secondary" className="max-w-2xl mx-auto leading-relaxed">
             Have a project in mind or want to discuss opportunities? 
-            I'd love to hear from you. Let's create something amazing together.
+            I&apos;d love to hear from you. Let&apos;s create something amazing together.
           </Typography>
         </div>
 
@@ -162,7 +162,7 @@ const Contact = () => {
           <div className="space-y-8">
             <Card variant="elevated" className="p-6">
               <Typography variant="h5" className="mb-6">
-                Let's Connect
+                Let&apos;s Connect
               </Typography>
               
               <div className="space-y-4">
@@ -222,7 +222,7 @@ const Contact = () => {
               </div>
               <Typography variant="body" color="secondary" className="leading-relaxed">
                 I typically respond to messages within 24 hours. For urgent inquiries, 
-                feel free to reach out directly via email. I'm always excited to discuss 
+                feel free to reach out directly via email. I&apos;m always excited to discuss 
                 new opportunities and interesting projects!
               </Typography>
             </Card>
@@ -304,7 +304,7 @@ const Contact = () => {
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="What's this about?"
+                  placeholder="What&apos;s this about?"
                   className={`transition-all duration-200 ${errors.subject ? "border-destructive focus:border-destructive" : "focus:border-primary"}`}
                   aria-invalid={!!errors.subject}
                   aria-describedby={errors.subject ? "subject-error" : undefined}

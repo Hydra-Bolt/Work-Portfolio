@@ -9,11 +9,10 @@ import { GitHubIcon, EnvelopeIcon } from "./ui/SocialIcons";
 interface ContactCardProps {
   href: string;
   src: string;
-  alt: string;
   text: string;
 }
 
-const getContactIcon = (src: string, alt: string) => {
+const getContactIcon = (src: string) => {
   switch (src) {
     case '/github.svg':
       return <GitHubIcon size={28} />;
@@ -24,7 +23,7 @@ const getContactIcon = (src: string, alt: string) => {
   }
 };
 
-const ContactCard = ({ href, src, alt, text }: ContactCardProps) => (
+const ContactCard = ({ href, src, text }: ContactCardProps) => (
   <a
     href={href}
     target="_blank"
@@ -35,7 +34,7 @@ const ContactCard = ({ href, src, alt, text }: ContactCardProps) => (
       className="absolute inset-0 z-10 transform transition-transform duration-100 group-hover:translate-x-0 group-hover:translate-y-0 -translate-x-2 -translate-y-2 flex flex-col items-center justify-center"
       variant="elevated"
     >
-      {getContactIcon(src, alt)}
+      {getContactIcon(src)}
       <Typography variant="h5" className="mt-3">
         {text}
       </Typography>
@@ -90,13 +89,11 @@ const Footer = () => {
           <ContactCard
             href={SOCIAL_LINKS.github.href}
             src={SOCIAL_LINKS.github.src}
-            alt={SOCIAL_LINKS.github.alt}
             text="Hydra-bolt"
           />
           <ContactCard
             href={SOCIAL_LINKS.email.href}
             src={SOCIAL_LINKS.email.src}
-            alt={SOCIAL_LINKS.email.alt}
             text="muneeb.aidev"
           />
         </div>
