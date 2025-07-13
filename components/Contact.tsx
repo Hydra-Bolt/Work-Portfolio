@@ -65,53 +65,82 @@ const Contact = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    
+    // Map Google Forms entry names to our state field names
+    const fieldNameMap: { [key: string]: keyof FormData } = {
+      'entry.1545232684': 'name',
+      'entry.2005706208': 'email', 
+      'entry.1913996075': 'subject',
+      'entry.618664753': 'message'
+    };
+    
+    const fieldName = fieldNameMap[name] || name as keyof FormData;
+    
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [fieldName]: value
     }));
 
     // Clear error when user starts typing
-    if (errors[name as keyof FormErrors]) {
+    if (errors[fieldName]) {
       setErrors(prev => ({
         ...prev,
-        [name]: undefined
+        [fieldName]: undefined
       }));
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    setIsSubmitting(true);
+  if (!validateForm()) return;
 
-    try {
-      // Simulate form submission - replace with your actual form handling
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      // For now, we'll create a mailto link as a fallback
-      const mailtoLink = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-      )}`;
-      
-      window.location.href = mailtoLink;
-      
-      setIsSubmitted(true);
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-    } catch (error) {
-      console.error('Error submitting form:', error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  setIsSubmitting(true);
+
+  try {
+    const googleFormUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdxYcYUzBSEu6cAm96JQglYNmTkyKqWla7w0sSYyi-OIDee1Q/formResponse';
+
+    const formDataEncoded = new URLSearchParams({
+      'entry.1545232684': formData.name.trim(),
+      'entry.2005706208': formData.email.trim(),
+      'entry.1913996075': formData.subject.trim(),
+      'entry.618664753': formData.message.trim(),
+      'fvv': '1',
+      'partialResponse': '[null,null,"-2954658866023799946"]',
+      'pageHistory': '0',
+      'fbzx': '-2954658866023799946',
+      'submissionTimestamp': `${Date.now()}`
+    });
+
+    await fetch(googleFormUrl, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: formDataEncoded.toString(),
+    });
+
+    setIsSubmitted(true);
+    setFormData({
+      name: '',
+      email: '',
+      subject: '',
+      message: '',
+    });
+  } catch (error) {
+    console.error('Error submitting form:', error);
+    const mailtoLink = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    )}`;
+    window.location.href = mailtoLink;
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   if (isSubmitted) {
     return (
@@ -241,7 +270,19 @@ const Contact = () => {
               </Typography>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form 
+              action="https://docs.google.com/forms/d/e/1FAIpQLSdxYcYUzBSEu6cAm96JQglYNmTkyKqWla7w0sSYyi-OIDee1Q/formResponse"
+              method="POST"
+              target="hidden_iframe"
+              onSubmit={handleSubmit} 
+              className="space-y-6"
+            >
+              {/* Hidden default/token fields */}
+              <input type="hidden" name="entry.1545232684" value="" />
+              <input type="hidden" name="entry.2005706208" value="" />
+              <input type="hidden" name="entry.1913996075" value="" />
+              <input type="hidden" name="entry.618664753" value="" />
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="text-foreground font-medium">
@@ -249,7 +290,7 @@ const Contact = () => {
                   </Label>
                   <Input
                     id="name"
-                    name="name"
+                    name="entry.1545232684"
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
@@ -274,7 +315,7 @@ const Contact = () => {
                   </Label>
                   <Input
                     id="email"
-                    name="email"
+                    name="entry.2005706208"
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -300,7 +341,7 @@ const Contact = () => {
                 </Label>
                 <Input
                   id="subject"
-                  name="subject"
+                  name="entry.1913996075"
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
@@ -325,7 +366,7 @@ const Contact = () => {
                 </Label>
                 <Textarea
                   id="message"
-                  name="message"
+                  name="entry.618664753"
                   value={formData.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project, ideas, or just say hello..."
@@ -371,6 +412,9 @@ const Contact = () => {
                 )}
               </Button>
             </form>
+            
+            {/* Hidden iframe for silent form submission */}
+            <iframe name="hidden_iframe" style={{ display: 'none' }}></iframe>
           </Card>
         </div>
       </div>
