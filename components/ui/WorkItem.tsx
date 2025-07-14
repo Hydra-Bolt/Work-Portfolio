@@ -18,23 +18,23 @@ const WorkItem: React.FC<WorkItemProps> = ({
   reversed = false,
 }) => (
   <div className={cn(
-    "flex flex-col items-center p-5 rounded-xl md:mx-20",
+    "flex flex-col items-center p-5 rounded-xl w-full",
     reversed ? "md:flex-row-reverse" : "md:flex-row"
   )}>
-    <div className="relative">
+    <div className="relative md:w-1/2">
       <Image
-        className="rounded-xl h-64 w-full md:w-96 object-cover"
+        className="rounded-xl h-64 w-full object-cover"
         src={image}
         alt={title}
         width={1280}
         height={720}
-        sizes="(max-width: 768px) 100vw, 384px"
+        sizes="(max-width: 768px) 100vw, 640px"
       />
     </div>
     
     <div className={cn(
-      "flex flex-col mt-5 md:mt-0",
-      reversed ? "md:pr-20" : "md:pl-20"
+      "flex flex-col mt-5 md:mt-0 md:w-10/12",
+      reversed ? "md:pr-16" : "md:pl-16"
     )}>
       <Typography variant="h2" className="mb-4">
         {title}

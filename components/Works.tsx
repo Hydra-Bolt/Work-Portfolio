@@ -6,12 +6,12 @@ import { Section } from "./ui/Section";
 
 const Works = () => {
   return (
-    <Section id="works" spacing="md">
+    <Section id="works" spacing="md" padding="sm">
       <Typography variant="h2" className="mb-10">
         My Professional Works
       </Typography>
 
-      <div className="flex flex-col items-center md:items-start space-y-16">
+      <div className="flex flex-col space-y-16 w-full max-w-7xl mx-auto">
         {WORKS.map((work, index) => (
           <WorkItem
             key={work.title}
