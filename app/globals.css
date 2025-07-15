@@ -98,6 +98,30 @@
   }
 }
 
+@keyframes shutterOpen {
+  0% {
+    clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
+  }
+  50% {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  100% {
+    clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+  }
+}
+
+@keyframes blindsEffect {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  50% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
 /* ===== ANIMATION UTILITIES ===== */
 .transition-slide-in {
   animation: slideIn 1s forwards;
@@ -105,6 +129,14 @@
 
 .transition-slide-out {
   animation: slideOut 1s forwards;
+}
+
+.transition-shutter {
+  animation: shutterOpen 1.2s ease-in-out forwards;
+}
+
+.transition-blinds {
+  animation: blindsEffect 1s ease-in-out forwards;
 }
 
 /* ===== THEME VARIABLES ===== */

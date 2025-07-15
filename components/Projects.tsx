@@ -39,7 +39,7 @@ const Projects = () => {
     }, []);
 
     // Featured projects (award winners, most impactful, or recent)
-    const featuredProjectIds = [3, 1, 4, 5, 14]; // Brain wheelchair (award), Funnel2Tunnel, Swedish Voice, Review Bot, Vehicle ReID
+    const featuredProjectIds = useMemo(() => [3, 1, 4, 5, 14], []); // Brain wheelchair (award), Funnel2Tunnel, Swedish Voice, Review Bot, Vehicle ReID
 
     // Filter projects based on selected category and featured flag
     const filteredProjects = useMemo(() => {
@@ -233,9 +233,8 @@ const Projects = () => {
                         <Typography variant="h4" className="mb-4">
                             Interested in Collaboration?
                         </Typography>
-                        <Typography variant="body" color="secondary" className="mb-6 max-w-2xl mx-auto">
-                            I'm always excited to work on innovative AI projects and cutting-edge solutions. 
-                            Let's build something amazing together.
+                        <Typography variant="body" color="secondary" className="mb-6 max-w-2xl mx-auto">                        I&apos;m always excited to work on innovative AI projects and cutting-edge solutions. 
+                        Let&apos;s build something amazing together.
                         </Typography>
                         <a 
                             href="#contact"

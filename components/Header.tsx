@@ -25,7 +25,12 @@ const Header = () => {
 
   return (
     <header className="flex justify-between mt-2 mb-5 md:mt-10 relative">
-      <TransitionLink href="/" transitionColor="#ECE03A">
+      <TransitionLink 
+        href="/" 
+        transitionColor="#ECE03A"
+        effect="shutter"
+        transitionDuration={900}
+      >
         <Typography variant="h4" color="primary" as="span">
           {PERSONAL_INFO.name}
         </Typography>
@@ -62,6 +67,8 @@ const Header = () => {
                   <TransitionLink 
                     href={item.href} 
                     className={cn("px-4 py-2", navItemClass)}
+                    effect={item.href === '/about' ? 'shutter' : 'slide'}
+                    transitionDuration={item.href === '/about' ? 1000 : 800}
                   >
                     {item.label}
                   </TransitionLink>
@@ -96,6 +103,8 @@ const Header = () => {
                   <TransitionLink 
                     href={item.href} 
                     className={cn("mr-5", navItemClass)}
+                    effect={item.href === '/about' ? 'shutter' : 'slide'}
+                    transitionDuration={item.href === '/about' ? 1000 : 800}
                   >
                     {item.label}
                   </TransitionLink>
