@@ -39,7 +39,7 @@ const Projects = () => {
     }, []);
 
     // Featured projects (award winners, most impactful, or recent)
-    const featuredProjectIds = useMemo(() => [3, 1, 4, 5, 14], []); // Brain wheelchair (award), Funnel2Tunnel, Swedish Voice, Review Bot, Vehicle ReID
+    const featuredProjectIds = useMemo(() => [3, 1, 4, 5, 14], []);  // Brain wheelchair (award), Funnel2Tunnel, Swedish Voice, Review Bot, Vehicle ReID
 
     // Filter projects based on selected category and featured flag
     const filteredProjects = useMemo(() => {

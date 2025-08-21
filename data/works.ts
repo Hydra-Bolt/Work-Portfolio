@@ -12,6 +12,12 @@ const WORKS = [
         "image": "/funnel2tunnel.png",
         "project_link": "https://funnel2tunnel.com"
     },
+    {
+        "title": "Sanad Check",
+        "description": "A hadith verification platform that fetches narrator biographies and identifies the correct narrator to assist with authenticity checks.",
+        "image": "/sanad-check.png",
+        "project_link": "https://sanad-check.vercel.app"
+    },
 ];
 
 export default WORKS;
