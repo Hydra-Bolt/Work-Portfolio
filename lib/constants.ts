@@ -28,6 +28,7 @@ export const SOCIAL_LINKS = {
 
 export const NAVIGATION_ITEMS = [
   { label: 'Work', href: '/#works' },
+  { label: 'Blog', href: '/blogs' },
   { label: 'About', href: '/about' },
   { label: 'Resume', action: 'download' },
 ] as const;
