@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Typography } from "./ui/Typography";
 import { Card } from "./ui/Card";
 import { type BlogPost as BlogPostType } from "@/data/blogs";
@@ -114,9 +117,11 @@ export function BlogPost({ post }: BlogPostProps) {
       {post.image && (
         <div className="mb-12">
           <div className="aspect-video overflow-hidden rounded-lg">
-            <img
+            <Image
               src={post.image}
               alt={post.title}
+              width={800}
+              height={450}
               className="w-full h-full object-cover"
             />
           </div>
@@ -125,21 +130,78 @@ export function BlogPost({ post }: BlogPostProps) {
 
       {/* Content */}
       <div className="prose prose-lg dark:prose-invert max-w-none mb-12">
-        <div
-          className="blog-content"
-          dangerouslySetInnerHTML={{
-            __html: post.content.replace(/\n/g, '<br>')
-              .replace(/^# (.*$)/gm, '<h1 class="text-3xl font-bold mt-8 mb-4 text-foreground">$1</h1>')
-              .replace(/^## (.*$)/gm, '<h2 class="text-2xl font-semibold mt-6 mb-3 text-foreground">$1</h2>')
-              .replace(/^### (.*$)/gm, '<h3 class="text-xl font-medium mt-4 mb-2 text-foreground">$1</h3>')
-              .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-              .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
-              .replace(/```([\s\S]*?)```/g, '<pre class="bg-muted p-4 rounded-lg overflow-x-auto my-4"><code class="text-foreground">$1</code></pre>')
-              .replace(/`(.*?)`/g, '<code class="bg-muted px-2 py-1 rounded text-sm text-foreground">$1</code>')
-              .replace(/^- (.*$)/gm, '<li class="mb-1 text-foreground">$1</li>')
-              .replace(/(?:^|\n)([^#\-\*`<].*?)(?=\n|$)/g, '<p class="mb-4 text-foreground leading-relaxed">$1</p>')
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            h1: ({ children }) => (
+              <Typography variant="h1" className="mt-8 mb-4">
+                {children}
+              </Typography>
+            ),
+            h2: ({ children }) => (
+              <Typography variant="h2" className="mt-6 mb-3">
+                {children}
+              </Typography>
+            ),
+            h3: ({ children }) => (
+              <Typography variant="h3" className="mt-4 mb-2">
+                {children}
+              </Typography>
+            ),
+            p: ({ children }) => (
+              <Typography variant="body" className="mb-4 leading-relaxed">
+                {children}
+              </Typography>
+            ),
+            strong: ({ children }) => (
+              <strong className="font-semibold text-foreground">{children}</strong>
+            ),
+            em: ({ children }) => (
+              <em className="italic">{children}</em>
+            ),
+            code: ({ children, className }) => {
+              const isInline = !className;
+              return isInline ? (
+                <code className="bg-muted px-2 py-1 rounded text-sm text-foreground font-mono">
+                  {children}
+                </code>
+              ) : (
+                <code className="text-foreground font-mono text-sm">
+                  {children}
+                </code>
+              );
+            },
+            pre: ({ children }) => (
+              <pre className="bg-muted p-4 rounded-lg overflow-x-auto my-4 border text-sm">
+                {children}
+              </pre>
+            ),
+            ul: ({ children }) => (
+              <ul className="list-disc list-inside mb-4 space-y-1">{children}</ul>
+            ),
+            ol: ({ children }) => (
+              <ol className="list-decimal list-inside mb-4 space-y-1">{children}</ol>
+            ),
+            li: ({ children }) => (
+              <li className="text-foreground leading-relaxed">{children}</li>
+            ),
+            blockquote: ({ children }) => (
+              <blockquote className="border-l-4 border-primary pl-4 my-4 italic text-muted-foreground">
+                {children}
+              </blockquote>
+            ),
+            a: ({ href, children }) => (
+              <Link 
+                href={href || "#"} 
+                className="text-primary hover:text-primary/80 underline transition-colors"
+              >
+                {children}
+              </Link>
+            ),
           }}
-        />
+        >
+          {post.content}
+        </ReactMarkdown>
       </div>
 
       {/* Back to Blog */}

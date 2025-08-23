@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Card } from "./Card";
 import { Typography } from "./Typography";
 import { type BlogPost } from "@/data/blogs";
@@ -24,9 +25,11 @@ export function BlogCard({ post, featured = false }: BlogCardProps) {
       )}>
         {post.image && (
           <div className="aspect-video overflow-hidden rounded-t-lg">
-            <img
+            <Image
               src={post.image}
               alt={post.title}
+              width={400}
+              height={225}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
