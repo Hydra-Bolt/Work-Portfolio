@@ -4,7 +4,6 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { NAVIGATION_ITEMS, PERSONAL_INFO } from "@/lib/constants";
 import { useDownloadResume } from "@/hooks/useUtils";
-import TransitionLink from "./ui/TransitionLink";
 import { Typography } from "./ui/Typography";
 import ThemeToggle from "./ui/ThemeToggle";
 
@@ -25,16 +24,14 @@ const Header = () => {
 
   return (
     <header className="flex justify-between mt-2 mb-5 md:mt-10 relative">
-      <TransitionLink 
+      <Link 
         href="/" 
-        transitionColor="#ECE03A"
-        effect="shutter"
-        transitionDuration={900}
+        className="transition-colors duration-300 hover:text-primary"
       >
         <Typography variant="h4" color="primary" as="span">
           {PERSONAL_INFO.name}
         </Typography>
-      </TransitionLink>
+      </Link>
       
       {/* Mobile Menu */}
       <div className="md:hidden relative flex items-center gap-2">
@@ -64,14 +61,12 @@ const Header = () => {
                     {item.label}
                   </Link>
                 ) : (
-                  <TransitionLink 
+                  <Link 
                     href={item.href} 
                     className={cn("px-4 py-2", navItemClass)}
-                    effect={item.href === '/about' ? 'shutter' : 'slide'}
-                    transitionDuration={item.href === '/about' ? 1000 : 800}
                   >
                     {item.label}
-                  </TransitionLink>
+                  </Link>
                 )
               ) : (
                 <button
@@ -100,14 +95,12 @@ const Header = () => {
                     {item.label}
                   </Link>
                 ) : (
-                  <TransitionLink 
+                  <Link 
                     href={item.href} 
                     className={cn("mr-5", navItemClass)}
-                    effect={item.href === '/about' ? 'shutter' : 'slide'}
-                    transitionDuration={item.href === '/about' ? 1000 : 800}
                   >
                     {item.label}
-                  </TransitionLink>
+                  </Link>
                 )
               ) : (
                 <button

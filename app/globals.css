@@ -7,6 +7,16 @@
   cursor: none;
 }
 
+@media (pointer: coarse), (max-width: 767px) {
+  * {
+    cursor: auto !important;
+  }
+  .custom-cursor-dot,
+  .custom-cursor-follower {
+    display: none !important;
+  }
+}
+
 /* ===== CUSTOM CURSOR ===== */
 .custom-cursor-dot {
   width: 12px;

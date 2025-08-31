@@ -8,6 +8,8 @@ const CustomCursor: React.FC = () => {
   const animationFrameRef = useRef<number | null>(null);
   const mousePosition = useRef({ x: 0, y: 0 });
   const followerPosition = useRef({ x: 0, y: 0 });
+  // Detect mobile device
+  const isMobile = typeof window !== 'undefined' && (/Mobi|Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768);
 
   const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
 
@@ -85,29 +87,36 @@ const CustomCursor: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    // Only show custom cursor on non-mobile devices
+    if (isMobile) {
+      if (dotRef.current) dotRef.current.style.display = 'none';
+      if (followerRef.current) followerRef.current.style.display = 'none';
+      // Restore default cursor for mobile
+      document.body.style.cursor = '';
+      return;
+    } else {
+      document.body.style.cursor = 'none';
+    }
+
     // Initialize cursor positions to center of screen to avoid corner issue
     const initialX = window.innerWidth / 2;
     const initialY = window.innerHeight / 2;
-    
     mousePosition.current = { x: initialX, y: initialY };
     followerPosition.current = { x: initialX, y: initialY };
-    
-    // Set initial positions for both elements
     if (dotRef.current) {
       dotRef.current.style.transform = `translate3d(${initialX - 6}px, ${initialY - 6}px, 0)`;
+      dotRef.current.style.display = '';
     }
     if (followerRef.current) {
       followerRef.current.style.transform = `translate3d(${initialX - 16}px, ${initialY - 16}px, 0)`;
+      followerRef.current.style.display = '';
     }
-
     animationFrameRef.current = requestAnimationFrame(animate);
-
     document.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseover', handleMouseEnter, { passive: true });
     document.addEventListener('mouseout', handleMouseLeave, { passive: true });
     document.addEventListener('mousedown', handleMouseDown, { passive: true });
     document.addEventListener('mouseup', handleMouseUp, { passive: true });
-
     return () => {
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
@@ -117,8 +126,9 @@ const CustomCursor: React.FC = () => {
       document.removeEventListener('mouseout', handleMouseLeave);
       document.removeEventListener('mousedown', handleMouseDown);
       document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = '';
     };
-  }, [animate, handleMouseMove, handleMouseEnter, handleMouseLeave, handleMouseDown, handleMouseUp]);
+  }, [animate, handleMouseMove, handleMouseEnter, handleMouseLeave, handleMouseDown, handleMouseUp, isMobile]);
 
   return (
     <>

@@ -147,17 +147,17 @@ const handleSubmit = async (e: React.FormEvent) => {
       <Section id="contact" spacing="md">
         <div className="max-w-2xl mx-auto text-center">
           <div className="mb-8 flex justify-center">
-            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center animate-pulse">
-              <svg className="w-10 h-10 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+            <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center animate-pulse">
+              <svg className="w-10 h-10 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
               </svg>
             </div>
           </div>
-          <Typography variant="h2" className="mb-4 text-green-600">
+          <Typography variant="h2" className="mb-4 text-green-600 dark:text-green-400">
             Message Sent Successfully!
           </Typography>
-          <Card variant="elevated" className="p-8 bg-gradient-to-br from-green-50 to-green-100 border border-green-200">
-            <Typography variant="body" color="secondary" className="mb-6 leading-relaxed">
+          <Card variant="elevated" className="p-8 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/60 dark:to-green-800/80 border border-green-200 dark:border-green-700">
+            <Typography variant="body" color="secondary" className="mb-6 leading-relaxed text-gray-700 dark:text-gray-200">
               Thank you for reaching out! Your message has been received and I&apos;ll get back to you 
               as soon as possible, typically within 24 hours. I&apos;m excited to learn more about your project!
             </Typography>
