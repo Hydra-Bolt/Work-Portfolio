@@ -153,7 +153,7 @@
 @layer base {
   :root {
     /* Light Theme Variables (Default) */
-    --background: 0 0% 100%; /* Pure white */
+    --background: 0 0% 70%; /* Light grey background */
     --foreground: 0 0% 3.9%; /* Very dark grey */
     --card: 0 0% 100%; /* White */
     --card-foreground: 0 0% 3.9%; /* Very dark grey */
@@ -245,7 +245,7 @@
   @media (prefers-color-scheme: light) {
     :root:not(.dark) {
       /* Apply light theme when system prefers light and no explicit dark class */
-      --background: 0 0% 100%;
+      --background: 0 0% 80%;
       --foreground: 0 0% 3.9%;
       --card: 0 0% 100%;
       --card-foreground: 0 0% 3.9%;
@@ -272,7 +272,7 @@
 
   /* Explicit light theme class */
   .light {
-    --background: 0 0% 100%;
+    --background: 0 0% 96%;
     --foreground: 0 0% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 0 0% 3.9%;

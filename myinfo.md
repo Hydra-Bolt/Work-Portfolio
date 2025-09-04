@@ -27,7 +27,7 @@ AI Engineer specializing in Generative AI, LLMs, and NLP, with 2+ years of exper
 - Implemented NLP pipelines for entity extraction, sentiment analysis, and intent classification with 98% uptime for critical business operations
 - Created secure AI integrations via REST APIs with robust monitoring and fail-safe mechanisms for 1000+ daily users
 
-### National Center of Artificial Intelligence (NCAI) (September 2024 - November 2024)
+### National Center of Artificial Intelligence (NCAI) (September 2024 - March 2025)
 - Designed automated decision systems that process real-time data streams, reducing analysis latency from 500ms to 75ms for time-sensitive applications
 - Implemented model monitoring and QA frameworks with comprehensive rollback protocols, achieving 99.9% system reliability
 - Created real-time data visualization dashboards displaying AI model outputs with custom alert systems, improving stakeholder decision-making by 40%
