@@ -380,11 +380,99 @@
 }
 
 /* ===== BLOG CONTENT STYLES ===== */
-.blog-content {
+
+/* Main blog content container */
+.prose-container {
   color: hsl(var(--foreground));
   line-height: 1.7;
 }
 
+/* Blog featured image container */
+.blog-featured-image {
+  background: hsl(var(--muted) / 0.5);
+}
+
+.blog-featured-image img {
+  max-height: 500px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Hover scale animation for images */
+.hover-scale-image {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale-image:hover {
+  transform: scale(1.02);
+}
+
+/* Image containers with responsive sizing */
+.blog-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.blog-image-container img {
+  max-width: 640px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+/* Code block styling */
+.blog-code-block {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-code-block pre {
+  min-width: 100%;
+}
+
+/* Inline code styling */
+.inline-code {
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* Blockquote styling */
+.blog-blockquote {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.blog-blockquote p {
+  margin: 0;
+}
+
+/* Responsive table wrapper */
+.blog-table-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+
+.blog-table-wrapper table {
+  border-collapse: collapse;
+}
+
+.blog-table-wrapper thead {
+  background: hsl(var(--muted) / 0.3);
+}
+
+.blog-table-wrapper tbody tr:last-child {
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.blog-table-wrapper th,
+.blog-table-wrapper td {
+  text-align: left;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+/* Typography adjustments for blog content */
 .blog-content h1,
 .blog-content h2,
 .blog-content h3,
@@ -392,41 +480,52 @@
 .blog-content h5,
 .blog-content h6 {
   color: hsl(var(--foreground));
-  font-weight: 600;
-  line-height: 1.3;
+  font-weight: 700;
+  line-height: 1.2;
+  scroll-margin-top: 80px;
+}
+
+.blog-content h1 {
+  font-size: 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.blog-content h2 {
+  font-size: 1.75rem;
   margin-top: 2rem;
   margin-bottom: 1rem;
 }
 
-.blog-content h1 {
-  font-size: 1.875rem;
-  margin-top: 2.5rem;
-}
-
-.blog-content h2 {
-  font-size: 1.5rem;
-  margin-top: 2rem;
-}
-
 .blog-content h3 {
+  font-size: 1.5rem;
+  margin-top: 1.75rem;
+  margin-bottom: 1rem;
+}
+
+.blog-content h4 {
   font-size: 1.25rem;
   margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .blog-content p {
   margin-bottom: 1.5rem;
   color: hsl(var(--foreground));
+  font-size: 1rem;
+  line-height: 1.75;
 }
 
 .blog-content ul,
 .blog-content ol {
   margin: 1.5rem 0;
-  padding-left: 1.5rem;
+  padding-left: 1.75rem;
 }
 
 .blog-content li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.625rem;
   color: hsl(var(--foreground));
+  line-height: 1.75;
 }
 
 .blog-content ul li {
@@ -437,53 +536,72 @@
   list-style-type: decimal;
 }
 
+/* Blockquote with elegant styling */
 .blog-content blockquote {
   border-left: 4px solid hsl(var(--primary));
-  padding-left: 1rem;
-  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  margin: 1.75rem 0;
   font-style: italic;
   color: hsl(var(--muted-foreground));
-  background: hsl(var(--muted) / 0.5);
-  padding: 1rem;
-  border-radius: 0.5rem;
+  background: hsl(var(--muted) / 0.3);
+  padding: 1rem 1rem 1rem 1.25rem;
+  border-radius: 0.375rem;
 }
 
+.blog-content blockquote p {
+  margin-bottom: 0;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* Pre and code block styling */
 .blog-content pre {
-  background: hsl(var(--muted));
-  padding: 1rem;
+  background: hsl(var(--muted) / 0.4);
+  backdrop-filter: blur(4px);
+  padding: 1.25rem;
   border-radius: 0.5rem;
   overflow-x: auto;
-  margin: 1.5rem 0;
-  border: 1px solid hsl(var(--border));
+  margin: 1.75rem 0;
+  border: 1px solid hsl(var(--border) / 0.5);
+  -webkit-overflow-scrolling: touch;
 }
 
 .blog-content code {
-  background: hsl(var(--muted));
-  padding: 0.125rem 0.25rem;
-  border-radius: 0.25rem;
-  font-size: 0.875rem;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.95rem;
   color: hsl(var(--foreground));
-  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  font-family: 'Fira Code', 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  line-height: 1.5;
 }
 
 .blog-content pre code {
   background: transparent;
   padding: 0;
+  color: hsl(var(--foreground));
 }
 
+/* Link styling in blog content */
 .blog-content a {
   color: hsl(var(--primary));
   text-decoration: underline;
-  text-underline-offset: 2px;
-  transition: color 0.2s ease;
+  text-underline-offset: 3px;
+  transition: all 0.2s ease;
+  font-weight: 500;
 }
 
 .blog-content a:hover {
   color: hsl(var(--primary) / 0.8);
+  text-decoration-thickness: 2px;
 }
 
+.blog-content a:active {
+  transform: scale(0.98);
+}
+
+/* Emphasis and strong text */
 .blog-content strong {
-  font-weight: 600;
+  font-weight: 700;
   color: hsl(var(--foreground));
 }
 
@@ -491,10 +609,88 @@
   font-style: italic;
 }
 
+/* Horizontal rule styling */
+.blog-content hr {
+  border: none;
+  border-top: 1px solid hsl(var(--border) / 0.5);
+  margin: 2rem 0;
+}
+
+/* Improved table styling within blog content */
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+}
+
+.blog-content table thead {
+  background: hsl(var(--muted) / 0.5);
+  border-bottom: 2px solid hsl(var(--border));
+}
+
+.blog-content table th {
+  padding: 0.875rem;
+  text-align: left;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+
+.blog-content table td {
+  padding: 0.875rem;
+  border-bottom: 1px solid hsl(var(--border) / 0.5);
+  color: hsl(var(--foreground));
+}
+
+.blog-content table tbody tr:hover {
+  background: hsl(var(--muted) / 0.2);
+}
+
+/* Figure and image styling */
+.blog-content figure {
+  margin: 1.75rem 0;
+  text-align: center;
+}
+
+.blog-content figcaption {
+  font-size: 0.9rem;
+  color: hsl(var(--muted-foreground));
+  margin-top: 0.75rem;
+  font-style: italic;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .blog-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .blog-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .blog-content h3 {
+    font-size: 1.25rem;
+  }
+
+  .blog-content p {
+    font-size: 0.95rem;
+  }
+
+  .blog-content pre {
+    padding: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .blog-content code {
+    font-size: 0.85rem;
+  }
+}
+
 /* Line clamp utilities for blog cards */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -502,6 +698,7 @@
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -509,6 +706,7 @@
 .line-clamp-4 {
   display: -webkit-box;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
